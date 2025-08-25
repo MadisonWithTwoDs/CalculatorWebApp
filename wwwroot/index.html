@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>C# Calculator</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            text-align: center; 
+            margin-top: 50px; 
+            background-color: #121212; /* Dark background */
+            color: white; /* White text for contrast */
+        }
+        input, select, button { 
+            padding: 8px; 
+            margin: 5px; 
+            font-size: 16px;
+            background-color: #1e1e1e; /* Darker input background */
+            color: white; 
+            border: 1px solid #444;
+        }
+        button {
+            cursor: pointer;
+            background-color: #333;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculator</h1>
+    <input type="number" id="a" placeholder="First number">
+    <select id="op">
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
+        <option value="modulus">%</option>
+        <option value="power">^</option>
+        <option value="sqrt">sqrt</option>
+        <option value="abs">absV</option>
+        <option value="factorial">!</option>
+    </select>
+    <input type="number" id="b" placeholder="Second number">
+    <button onclick="calculate()">Calculate</button>
+    <h2 id="result"></h2>
+
+    <script>
+        async function calculate() {
+            const a = document.getElementById('a').value;
+            const b = document.getElementById('b').value;
+            const op = document.getElementById('op').value;
+            const res = await fetch(`/${op}?a=${a}&b=${b}`);
+            const text = await res.text();
+            document.getElementById('result').innerText = text;
+        }
+    </script>
+</body>
+</html>
